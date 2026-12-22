@@ -29,8 +29,15 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
       
-      - name: Build site
-        run: python build.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install math validator
+        run: npm install --ignore-scripts --no-audit --no-fund
+
+      - name: Build and validate site
+        run: python build.py --validate
       
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

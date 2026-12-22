@@ -108,8 +108,9 @@ social_media_share: true
 <a href="{{site.baseurl}}{{site.post_images}}/2014/04/step_fourier_15.png"><img class="alignnone size-full wp-image-3098" src="{{site.baseurl}}{{site.post_images}}/2014/04/step_fourier_15.png" alt="step_fourier_15" width="858" height="463" /></a>
 
 זה נראה די טוב! המבנה הכללי זהה לזה של הפונקציה שאנחנו מנסים לקרב עם הטור. ה-0 ב-{% equation %}x=0{% endequation %} די ברור כעת - זה בדיוק השלב שבו הטור (שמגדיר פונקציה רציפה) "מטייל" בין {% equation %}1{% endequation %} ל-{% equation %}-1{% endequation %}. הדבר היחיד שנראה קצת מציק הוא הצ'ופצ'יקים הבולטים בקצוות של הקטעים, בדיוק ליד נקודות אי-הרציפות של הפונקציה המקורית. הצ'ופצ'יקים הללו נמצאים שם לא במקרה - מדובר על תופעה שנקראת <strong>אפקט גיבס</strong> ואולי אתאר מתישהו בפוסט נפרד. לבינתיים, הנה משהו שחלקכם יוכלו לשחק איתו: גרסה אינטראקטיבית של הטור שבה אתם יכולים לבחור את כמות האיברים בסכום ולראות מה קורה - איך מתרחש הקסם שבו אוסף של סינוסים הופך לאט לאט למשהו שנראה בדיוק כמו {% equation %}f{% endequation %} (ושימו לב איך הקפיצה ליד נקודות אי הרציפות אמנם מתכווצת מבחינת הרוחב שלה, אבל הגובה שלה נותר תמיד מעל רמה מסויימת ולא טריוויאלית של שגיאה).
-<div id="content"><div id="fourier_graph" class="demo-placeholder"></div></div>
-<input id="n_slider" style="direction: ltr;" max="50" min="1" type="range" value="1" />
+
+<div id="fourier_graph" dir="ltr" style="width:100%;height:320px"></div>
+<input id="n_slider" style="direction: ltr;" max="50" min="1" type="range" value="15" aria-label="מספר האיברים בסכום" />
 
 יש עוד נקודה שכדאי לתת עליה את הדעת בדוגמה שלי. אמרנו שטור פורייה הוא טור של סינוסים וקוסינוסים, אז איפה הקוסינוסים? ובכן, בחישוב הפורמלי ראינו שהמקדמים של כולם יצאו 0, אבל האם זה מקרי? כמובן שלא. {% equation %}f{% endequation %} שלנו היא בבירור פונקציה <strong>אנטי-סימטרית</strong> סביב {% equation %}x=0{% endequation %} כמעט בכל נקודה, בדיוק כמו סינוס עצמה. זה מבטיח שהמקדמים של {% equation %}\cos x{% endequation %} עבורה יצאו 0 ונקבל טור טיילור שהוא טור סינוסים בלבד. באופן דומה, פונקציה <strong>סימטרית </strong>תהיה בעלת טור קוסינוסים בלבד. בשני המקרים הסימטריה או האנטי-סימטריה לא חייבות להיות מושלמות - גם אם הן נכשלות במספר סופי של נקודות זה לא ישפיע על כלום כי אינטגרל של פונקציה לא משתנה אם משנים את הפונקציה במספר סופי של נקודות. יותר מכך, אם {% equation %}f{% endequation %} היא אנטיסימטרית אז {% equation %}f\left(x\right)\sin nx{% endequation %} היא סימטרית, ואם {% equation %}f{% endequation %} סימטרית כך גם {% equation %}f\left(x\right)\cos nx{% endequation %}. זה אומר שאפשר לפשט טיפה את נוסחת האינטגרל ולהתעסק רק עם חצי מהתחום:
 
@@ -153,9 +154,11 @@ social_media_share: true
 
 השוויון הזה הוא אחת התוצאות החביבות עלי במתמטיקה - באגף שמאל יש לנו את אחד הטורים המתכנסים הפשוטים ביותר. על פניו בכלל לא ברור איך לחשב את סכומו; ופתאום, באגף ימין יש לנו את הסכום באופן מדויק, וצץ שם {% equation %}\pi{% endequation %} השד יודע מאיפה למרות שלסכום הזה אין לכאורה שום קשר למעגלים. לדעתי זה נפלא. אם אתם רוצים לראות עוד הוכחות (ההוכחה של אוילר נפלאה אפילו עוד יותר) - כאמור, <a href="http://www.gadial.net/2010/03/14/happy_pi_day/">כבר יש לי פוסט</a> על התוצאה הזו. עם זאת, אפשר להשתמש בטורי פורייה של פונקציות נוספות כדי לקבל עוד סכומים דומים, אבל לבינתיים נראה לי שהנקודה הובהרה.
 
-<script type="text/javascript">
-	$(function() {
-		var n = 15;
+<script src="{{site.baseurl}}/js/jquery.js"></script>
+<script src="{{site.baseurl}}/js/flot/jquery.flot.min.js"></script>
+<script>
+	jQuery(function() {
+		var n = Number(document.getElementById("n_slider").value);
 		
 		function piTickGenerator(axis) {
 			var res = [], i = Math.floor(axis.min / Math.PI);
@@ -199,10 +202,10 @@ social_media_share: true
 		}
 		
 		function plot(){
-			$.plot("#fourier_graph", plot_functions([g,f]), {xaxis:{ticks:piTickGenerator}});
+			jQuery.plot("#fourier_graph", plot_functions([g,f]), {xaxis:{ticks:piTickGenerator}});
 		}
 		
-		$("#n_slider").on("change", function(){n = this.value; plot();})
+		jQuery("#n_slider").on("input", function(){n = Number(this.value); plot();})
 		plot();
 	});
 

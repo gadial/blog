@@ -58,7 +58,7 @@ social_media_share: true
 
 גישה אחרת היא פשוט <strong>למחוק</strong> את המספרים הסוררים ולכתוב גרסה תקינה שלהם (13 במקום 3, 4 במקום 5):
 
-{% equation %}\begin{array}{ccc}  & 4 & 13\\  & \require{cancel}\cancel{5} & \require{cancel}\cancel{3}\\ - & 2 & 7\\ \hline  & 2 & 6 \end{array}{% endequation %}
+{% equation %}\begin{array}{ccc}  & 4 & 13\\  & \cancel{5} & \cancel{3}\\ - & 2 & 7\\ \hline  & 2 & 6 \end{array}{% endequation %}
 
 זו נראית לי גישה טובה כדי לצמצם טעויות, לפחות עד שמתרגלים לטכניקה. היא כמובן די מכוערת, אבל אסתטיקה היא לא היעד שלנו בחיסור ארוך אלא להצליח לפתור את התרגיל!
 

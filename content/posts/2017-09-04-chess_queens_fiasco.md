@@ -34,7 +34,7 @@ tags:
 </ol>
 איך? איך Ynet הצליחו לדחוס כל כך הרבה שטויות למשפט אחד? אם מסתכלים על המשך המאמר שלהם, הוא פחות גרוע, אבל עדיין מפספס את הנקודה, כאילו כתב אותו מישהו שלא באמת מבין... רגע אחד... אם מסתכלים רואים שאין בכלל אדם שחתום על המאמר הזה של Ynet. גם זה סטנדרטי לגמרי, כמובן; כשמדובר על נושא שהוא מעבר להבנתם של הכתבים, פשוט לוקחים ומתרגמים טקסט קיים. איזה טקסט? ובכן, זוכרים את מה שאמרתי על משרד יחסי הציבור של האוניברסיטה? הוא מפרסם לו הודעה לציבור, ומה שרוב התקשורת עושה הוא פשוט להעביר את ההודעה לציבור הזו הלאה. <a href="https://www.st-andrews.ac.uk/news/archive/2017/title,1539813,en.php">הנה ההודעה לציבור של האוניברסיטה </a>במקרה הנוכחי. אם מציצים בה רואים מייד מה מקור השטויות של Ynet:
 <blockquote>
-<p dir="ltr">Researchers at the University of St Andrews have thrown down the gauntlet to computer programmers to find a solution to a "simple" chess puzzle which could, in fact, take thousands of years to solve and net a $1m prize.</p>
+<p dir="ltr">Researchers at the University of St Andrews have thrown down the gauntlet to computer programmers to find a solution to a "simple" chess puzzle which could, in fact, take thousands of years to solve and net a &#36;1m prize.</p>
 </blockquote>
 ההמשך מציג את הפאזל בתור בעיית 8 המלכות, ולפרטים האמיתיים מגיעים רק הרבה יותר בהמשך. אין פלא שהדקויות הולכות לאיבוד בתרגום. בקיצור, במקרה הנוכחי אני אפילו לא רוצה להאשים את Ynet. זו אשמת האוניברסיטה. לא אשמת החוקרים עצמם, חלילה, אבל אשמת המוסד שמעסיק אותם. מביך מאוד - מעיתונות לא מצפים לכלום, אבל מאוניברסיטאות כן מצפים לפעמים למשהו.
 

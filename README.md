@@ -76,6 +76,25 @@ This will:
 - Process all `.md` files in `content/`
 - Generate HTML with baseurl prefix for GitHub Pages
 
+### Validate posts
+
+Normal builds report suspicious math delimiters, HTML in equations, leftover
+template markup, broken code fences and likely missing spaces after Hebrew
+quotes in `warnings.log`. Review spacing suggestions manually for acronyms.
+
+GitHub Pages also checks every formula with the version of KaTeX used in
+`templates/post.html`. To run the same checks locally with Node.js installed,
+run the following commands in the project root.
+
+```powershell
+npm install --ignore-scripts
+python build.py --validate
+```
+
+Validation stops the build before replacing the generated pages if it finds
+warnings or rendering failures. Use `&#36;` for dollar signs in prose,
+`\text{\textdollar}` in math, and `\%` for a mathematical percent sign.
+
 ### Generate a Single Post
 
 To generate HTML for a specific post:

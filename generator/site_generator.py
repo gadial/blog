@@ -2,6 +2,7 @@
 from pathlib import Path
 from jinja2 import Environment, FileSystemLoader
 from generator.post import Post
+from generator.validation import validate_post, validate_katex
 from generator.markdown_processor import MarkdownProcessor
 from generator.jekyll_compat import JekyllProcessor
 import shutil
@@ -56,6 +57,7 @@ class SiteGenerator:
         # Initialize log files
         self.generation_log = []
         self.warning_log = []
+        self.strict_validation = False
     
     def clean_output(self):
         """Remove all files from output directory."""
@@ -112,6 +114,9 @@ class SiteGenerator:
         # Convert markdown to HTML
         post.html_content = self.md_processor.process(processed_content)
         
+        for issue in validate_post(post.content, post.html_content):
+            self.warning_log.append(f"{post_file.name}: {issue}")
+
         # Check for warnings from markdown processor
         warnings = self.md_processor.get_warnings()
         if warnings:
@@ -203,6 +208,10 @@ class SiteGenerator:
             post_file: Path to the markdown post file
         """
         post = self.process_post(post_file)
+        self.check_build([post])
+        if self.warning_log:
+            self._write_logs()
+            print("\n".join(self.warning_log))
         html = self.render_post(post)
         self.save_post(post, html)
     
@@ -492,13 +501,6 @@ class SiteGenerator:
         print(f"Output directory: {self.output_dir.absolute()}")
         print()
         
-        # Clean output directory
-        self.clean_output()
-        
-        # Copy static files first
-        self.copy_static_files()
-        print()
-        
         # Find all markdown files
         post_files = list(self.content_dir.glob('**/*.md'))
         
@@ -530,6 +532,15 @@ class SiteGenerator:
         
         print()  # New line after progress
         
+        self.check_build(processed_posts)
+
+        # Clean output directory
+        self.clean_output()
+
+        # Copy static files first
+        self.copy_static_files()
+        print()
+
         # Sort posts by date for prev/next navigation
         sorted_posts = sorted(processed_posts, key=lambda p: p.date)
         
@@ -619,12 +630,6 @@ class SiteGenerator:
         if len(post_files) > 1:
             prev_post = self.process_post(post_files[1])
         
-        # Render and save the latest post
-        html = self.render_post(latest_post, prev_post, None)
-        self.save_post(latest_post, html)
-        print(f"Generated: {latest_post.date.strftime('%Y/%m/%d')}/{latest_post.slug}/")
-        print()
-        
         # Process all posts for index (but don't render them all)
         print("Processing all posts for index...")
         all_posts = []
@@ -635,6 +640,14 @@ class SiteGenerator:
             except Exception as e:
                 self.warning_log.append(f"Error processing {post_file.name} for index: {e}")
         
+        self.check_build(all_posts)
+
+        # Render and save the latest post
+        html = self.render_post(latest_post, prev_post, None)
+        self.save_post(latest_post, html)
+        print(f"Generated: {latest_post.date.strftime('%Y/%m/%d')}/{latest_post.slug}/")
+        print()
+
         # Generate index page
         print("Regenerating index page...")
         self.generate_index(all_posts)
@@ -653,6 +666,14 @@ class SiteGenerator:
         if self.warning_log:
             print(f"  Warnings: {len(self.warning_log)} (see warnings.log)")
     
+    def check_build(self, posts):
+        if not self.strict_validation:
+            return
+        if self.warning_log:
+            self._write_logs()
+            raise SystemExit("\n".join(self.warning_log))
+        validate_katex(posts)
+
     def _write_logs(self):
         """Write generation and warning logs to files."""
         # Write generation log
@@ -681,6 +702,8 @@ def main():
     
     # Parse command line arguments
     parser = argparse.ArgumentParser(description='Generate static site from markdown posts')
+    parser.add_argument('--validate', action='store_true',
+                        help='Fail on markup warnings or KaTeX errors (requires Node and KaTeX)')
     parser.add_argument('--latest', action='store_true',
                         help='Build only the latest post and regenerate index (fast)')
     parser.add_argument('file', nargs='?',
@@ -709,6 +732,8 @@ def main():
         site_config=site_config
     )
     
+    generator.strict_validation = args.validate
+
     # Handle different build modes
     if args.latest:
         # Quick build: only latest post + index

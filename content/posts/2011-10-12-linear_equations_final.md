@@ -24,7 +24,7 @@ tags:
 
 הצעד הראשון בדרך לפתרון משוואה היא לדרג את {% equation %}A{% endequation %} ולתקן את {% equation %}\overline{c}{% endequation %} בהתאם, אז בואו נניח שכבר עשיתי זאת: נותר להבין איך מוצאים פתרון למשוואה {% equation %}A\overline{x}=\overline{c}{% endequation %} כאשר {% equation %}A{% endequation %} היא מטריצה מצומצמת. כמה דוגמאות יקלו מאוד על ההבנה של מה שהולך כאן. נתחיל ממערכת ממש פשוטה:
 
-{% equation %}\left[\begin{array}{ccc}1 &amp; 0 &amp; 0\\0 &amp; 1 &amp; 0\\0 &amp; 0 &amp; 1\end{array}\right]\left[\begin{array}{c}x_{1}\\x_{2}\\x_{3}\end{array}\right]=\left[\begin{array}{c}5\\2\\7\end{array}\right]{% endequation %}
+{% equation %}\left[\begin{array}{ccc}1 & 0 & 0\\0 & 1 & 0\\0 & 0 & 1\end{array}\right]\left[\begin{array}{c}x_{1}\\x_{2}\\x_{3}\end{array}\right]=\left[\begin{array}{c}5\\2\\7\end{array}\right]{% endequation %}
 
 כאן המטריצה המצומצמת היא פשוט מטריצה אלכסונית, והפתרון נובע מאליו: {% equation %}x_{1}=5{% endequation %} ו-{% equation %}x_{2}=2{% endequation %} ו-{% equation %}x_{3}=7{% endequation %} - אלו פשוט שלוש המשוואות שמיוצגת על ידי המערכת.
 
@@ -32,7 +32,7 @@ tags:
 
 כעת נעבור למערכת קצת יותר בעייתית:
 
-{% equation %}\left[\begin{array}{ccc}1 &amp; 0 &amp; 0\\0 &amp; 1 &amp; 0\\0 &amp; 0 &amp; 0\end{array}\right]\left[\begin{array}{c}x_{1}\\x_{2}\\x_{3}\end{array}\right]=\left[\begin{array}{c}5\\2\\7\end{array}\right]{% endequation %}
+{% equation %}\left[\begin{array}{ccc}1 & 0 & 0\\0 & 1 & 0\\0 & 0 & 0\end{array}\right]\left[\begin{array}{c}x_{1}\\x_{2}\\x_{3}\end{array}\right]=\left[\begin{array}{c}5\\2\\7\end{array}\right]{% endequation %}
 
 זו אותה מערכת כמו קודם רק שעכשיו השורה האחרונה במטריצה המצומצמת כולה אפסים - זה בהחלט עשוי לקרות. במקרה הזו למערכת פשוט <strong>אין פתרון</strong>: המשוואה השלישית שמיוצגת על ידי המטריצה היא המשוואה {% equation %}0=7{% endequation %} שאין לה פתרון. למי שעדיין מוזר לו שדברים כאלו עשויים להתרחש, תסתכלו על המערכת הבאה של שתי משוואות בשני נעלמים:
 
@@ -40,7 +40,7 @@ tags:
 
 {% equation %}x_{1}+x_{2}=0{% endequation %}
 
-המערכת הזו היא פשוט דרך מסורבלת לכתוב {% equation %}0=7{% endequation %} שוב, אבל הפעם עם משתנים. אם נדרג את מטריצת המקדמים של המשוואה נגיע אל {% equation %}\left[\begin{array}{cc}1 &amp; 1\\0 &amp; 0\end{array}\right]\left[\begin{array}{c}x_{1}\\x_{2}\end{array}\right]=\left[\begin{array}{c}7\\-7\end{array}\right]{% endequation %} שבבירור אין לה פתרון.
+המערכת הזו היא פשוט דרך מסורבלת לכתוב {% equation %}0=7{% endequation %} שוב, אבל הפעם עם משתנים. אם נדרג את מטריצת המקדמים של המשוואה נגיע אל {% equation %}\left[\begin{array}{cc}1 & 1\\0 & 0\end{array}\right]\left[\begin{array}{c}x_{1}\\x_{2}\end{array}\right]=\left[\begin{array}{c}7\\-7\end{array}\right]{% endequation %} שבבירור אין לה פתרון.
 
 אם כן, נסכם את כלל האצבע: אם במטריצה המדורגת שלנו יש שורת אפסים שבה באגף ימין של המשוואה יש מספר שאינו אפס, למערכת כולה אין פתרון. אם יש שורת אפסים במטריצה כך שגם באגף ימין יש אפס, זה לא אומר כלום; השורה הזו לא אומרת שאין פתרון למשוואה, אבל היא גם לא מסייעת לנו במציאת הפתרון. סיטואציה כזו מתארת מצב שבו יש לנו "עודף אינפורמציה" במערכת המקורית - משוואות שאומרות את אותו הדבר, אולי בצורה קצת שונה. למשל, המערכת הזו:
 
@@ -52,7 +52,7 @@ tags:
 
 סיטואציה עוד יותר מורכבת שעלולים להיתקל בה היא זו:
 
-{% equation %}\left[\begin{array}{cccc}1 &amp;  &amp;  &amp; 2\\ &amp; 1 &amp;  &amp; 0\\ &amp;  &amp; 1 &amp; 3\end{array}\right]\left[\begin{array}{c}x_{1}\\x_{2}\\x_{3}\\x_{4}\end{array}\right]=\left[\begin{array}{c}5\\3\\8\end{array}\right]{% endequation %}
+{% equation %}\left[\begin{array}{cccc}1 &  &  & 2\\ & 1 &  & 0\\ &  & 1 & 3\end{array}\right]\left[\begin{array}{c}x_{1}\\x_{2}\\x_{3}\\x_{4}\end{array}\right]=\left[\begin{array}{c}5\\3\\8\end{array}\right]{% endequation %}
 
 (כשאני מתעצל ולא כותב תוכן של תא במטריצה הכוונה היא תמיד לכך שהוא 0)
 
@@ -60,11 +60,11 @@ tags:
 
 מהמשוואה הראשונה נקבל ש-{% equation %}x_{1}+2x_{4}=5{% endequation %}, כלומר אם {% equation %}x_{4}=t{% endequation %} אז {% equation %}x_{1}=5-2t{% endequation %}. בדומה, מהמשוואה השלישית נקבל ש-{% equation %}x_{3}=8-3t{% endequation %}. המשוואה השניה נותנת לנו {% equation %}x_{2}=3{% endequation %} בלי קשר לערכו של {% equation %}x_{4}{% endequation %}. כמו כן, אם היו עוד עמודות במטריצה, היינו מקבלים עוד משתנים שצריך לחשוב עליהם כפרמטרים. הנקודה היא שלכל הצבת ערכים במשתנים שהם פרמטרים, אנחנו מקבלים באופן חד ערכי את הערכים של {% equation %}x_{1},x_{2},x_{3}{% endequation %} בפתרון המתאים; ובפרט אם אנחנו רק רוצים פתרון פרטי של המערכת אפשר לבחור להציב 0 בכל המשתנים הפרמטריים. במקרה שלנו הצבה כזו תיתן לנו את הפתרון הפרטי {% equation %}x_{1}=5,x_{2}=3,x_{3}=8{% endequation %} ו-{% equation %}x_{4}=0{% endequation %}.
 
-באופן כללי, כל פתרון של המשוואה הזו הוא מהצורה {% equation %}\left(5-2t,3,8-3t,t\right){% endequation %}. שימו לב שאפשר לכתוב את זה גם כ-{% equation %}\left(5,3,8,0\right)+\left(-2t,0,-3t,t\right){% endequation %}, וש-{% equation %}\left(-2t,0,-3t,t\right){% endequation %} הוא פתרון כללי למשוואה ההומוגנית {% equation %}\left[\begin{array}{cccc}1 &amp;  &amp;  &amp; 2\\ &amp; 1 &amp;  &amp; 0\\ &amp;  &amp; 1 &amp; 3\end{array}\right]\left[\begin{array}{c}x_{1}\\x_{2}\\x_{3}\\x_{4}\end{array}\right]=\left[\begin{array}{c}0\\0\\0\end{array}\right]{% endequation %}; כך בפועל אנחנו רואים איך פתרונות למשוואה הלא הומוגנית נכתבים כסכום של פתרון פרטי של המשוואה הלא הומוגנית ופתרון עבור המשוואה ההומוגנית.
+באופן כללי, כל פתרון של המשוואה הזו הוא מהצורה {% equation %}\left(5-2t,3,8-3t,t\right){% endequation %}. שימו לב שאפשר לכתוב את זה גם כ-{% equation %}\left(5,3,8,0\right)+\left(-2t,0,-3t,t\right){% endequation %}, וש-{% equation %}\left(-2t,0,-3t,t\right){% endequation %} הוא פתרון כללי למשוואה ההומוגנית {% equation %}\left[\begin{array}{cccc}1 &  &  & 2\\ & 1 &  & 0\\ &  & 1 & 3\end{array}\right]\left[\begin{array}{c}x_{1}\\x_{2}\\x_{3}\\x_{4}\end{array}\right]=\left[\begin{array}{c}0\\0\\0\end{array}\right]{% endequation %}; כך בפועל אנחנו רואים איך פתרונות למשוואה הלא הומוגנית נכתבים כסכום של פתרון פרטי של המשוואה הלא הומוגנית ופתרון עבור המשוואה ההומוגנית.
 
 לפעמים קצת פחות ברור מי המשתנים התלויים ומי המשתנים הפרמטריים, למשל כאן:
 
-{% equation %}\left[\begin{array}{cccc}1 &amp; 1 &amp; 0 &amp; 0\\0 &amp; 0 &amp; 1 &amp; 0\\0 &amp; 0 &amp; 0 &amp; 1\end{array}\right]\left[\begin{array}{c}x_{1}\\x_{2}\\x_{3}\\x_{4}\end{array}\right]=\left[\begin{array}{c}5\\3\\8\end{array}\right]{% endequation %}
+{% equation %}\left[\begin{array}{cccc}1 & 1 & 0 & 0\\0 & 0 & 1 & 0\\0 & 0 & 0 & 1\end{array}\right]\left[\begin{array}{c}x_{1}\\x_{2}\\x_{3}\\x_{4}\end{array}\right]=\left[\begin{array}{c}5\\3\\8\end{array}\right]{% endequation %}
 
 זוהי מטריצה מצומצמת, אבל כאן {% equation %}x_{2}{% endequation %} הוא משתנה פרמטרי, לא משתנה תלוי (אם כי זו הבדלה קצת קלושה במקרה הזה כי באותה מידה אפשר לחשוב על {% equation %}x_{1}{% endequation %} בתור המשתנה הפרמטרי). אם תזכרו, ההגדרה של מטריצה מצומצמת כללה דרישה לפיה בכל שורה, הכניסה הראשונה שאיננה אפס תהיה 1, ושהעמודה שבה שוכנת כניסה זו תכיל אפסים בכל מקום מלבד השורה שבה היא 1. הכניסה <strong>הזו</strong> מתאימה למשתנה תלוי; החשיבות כאן היא בכך שמובטח לנו שאותו משתנה לא יופיע שוב באף אחת מהמשוואות האחרות.
 
@@ -76,7 +76,7 @@ tags:
 
 כמו כן, אם {% equation %}v,u{% endequation %} שניהם פתרונות של המערכת ההומוגנית ש-{% equation %}A{% endequation %} מתאר, אז גם סכומם הוא פתרון כי {% equation %}A\left(v+u\right)=Av+Au=0+0=0{% endequation %}. במילים: קבוצת הפתרונות של משוואה הומוגנית סגורה לפעולות של חיבור וכפל בסקלר. בסוד אגלה כבר עכשיו ששתי התכונות הללו הופכות את קבוצות הפתרונות הזו ל<strong>מרחב וקטורי</strong>, שהוא האובייקט המרכזי באלגברה לינארית.
 
-כעת, למערכת משוואות הומוגנית תמיד יש פתרון אחד לפחות: {% equation %}\overline{0}{% endequation %}. כשכופלים מטריצה כלשהי בוקטור האפס, תמיד מקבלים וקטור שכולו אפסים. אבל שימו לב שזה לא חייב להיות וקטור מאותו האורך! למשל, {% equation %}\left[\begin{array}{ccc}1 &amp; 0 &amp; 1\\0 &amp; 1 &amp; 1\end{array}\right]\left[\begin{array}{c}0\\0\\0\end{array}\right]=\left[\begin{array}{c}0\\0\end{array}\right]{% endequation %}. זכרו - וקטור העמודה משמאל מתאים למשתנים, וזה שמימין מתאים למשוואות.
+כעת, למערכת משוואות הומוגנית תמיד יש פתרון אחד לפחות: {% equation %}\overline{0}{% endequation %}. כשכופלים מטריצה כלשהי בוקטור האפס, תמיד מקבלים וקטור שכולו אפסים. אבל שימו לב שזה לא חייב להיות וקטור מאותו האורך! למשל, {% equation %}\left[\begin{array}{ccc}1 & 0 & 1\\0 & 1 & 1\end{array}\right]\left[\begin{array}{c}0\\0\\0\end{array}\right]=\left[\begin{array}{c}0\\0\end{array}\right]{% endequation %}. זכרו - וקטור העמודה משמאל מתאים למשתנים, וזה שמימין מתאים למשוואות.
 
 לפתרון 0 הזה קוראים "הפתרון הטריוויאלי". השאלה שלנו כשאנחנו מתעסקים במערכת משוואות היא אם קיימים פתרונות שאינם טריוויאליים. אם קיים ולו פתרון אחד שאינו טריוויאלי למערכת הומוגנית, אז יש לה אינסוף פתרונות, כי אפשר לכפול את הפתרון בכל אחד מאינסוף הסקלרים האפשריים ולקבל פתרון חדש, להבדיל מהפתרון הטריוויאלי שאם כופלים אותו בסקלר מקבלים שוב אותו עצמו (כדאי להעיר כאן שאפשר לדבר על משוואות לינאריות גם בעולמות שבהם הסקלרים נלקחים מתוך קבוצה סופית - "שדה סופי" - אבל לעת עתה לא נדבר עליהם; במקרים הללו אוסף הפתרונות אכן יהיה סופי). אם כן, מה שאנחנו מחפשים אינו רשימה של כל הפתרונות כי כזו תהיה גדולה מדי מכדי שניתן יהיה לכתוב אותה; אנחנו מחפשים <strong>ייצוג פשוט</strong> לקבוצת כל הפתרונות.
 

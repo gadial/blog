@@ -156,7 +156,7 @@ tags:
 
 {% equation %}\left|a_{n}\right|=\left|a_{n}-a_{N}+a_{N}\right|\le\left|a_{n}-a_{N}\right|+\left|a_{N}\right|<\left|a_{N}\right|+1{% endequation %}
 
-לכן בכללי אפשר להניח שעבור {% equation %}N{% endequation %} גדול מספיק נקבל לכל {% equation %}n>N{% endequation %} ש-{% equation %}\left|b_{n}\right|<M{% endequation %} וגם {% equation %}\left|a_{n}^{\prime}\right|<M{% endequation %} עבור {% equation %}M{% endequation %} כלשהו. עכשיו נמצא {% equation %}N{% endequation %} גדול דיו כך שהאפקט הזה מתקיים <strong>וגם</strong> {% equation %}\left|a_{n}-a_{n}^{\prime}\right|<\frac{\varepsilon}{2M}{% endequation %} <strong>וגם {% equation %}</strong>\left|b_{n}-b_{n}^{\prime}\right|<\frac{\varepsilon}{2M}{% endequation %}, ולכן נקבל
+לכן בכללי אפשר להניח שעבור {% equation %}N{% endequation %} גדול מספיק נקבל לכל {% equation %}n>N{% endequation %} ש-{% equation %}\left|b_{n}\right|<M{% endequation %} וגם {% equation %}\left|a_{n}^{\prime}\right|<M{% endequation %} עבור {% equation %}M{% endequation %} כלשהו. עכשיו נמצא {% equation %}N{% endequation %} גדול דיו כך שהאפקט הזה מתקיים <strong>וגם</strong> {% equation %}\left|a_{n}-a_{n}^{\prime}\right|<\frac{\varepsilon}{2M}{% endequation %} <strong>וגם</strong> {% equation %}\left|b_{n}-b_{n}^{\prime}\right|<\frac{\varepsilon}{2M}{% endequation %}, ולכן נקבל
 
 {% equation %}\left|a_{n}b_{n}-a_{n}^{\prime}b_{n}^{\prime}\right|=\le\left|b_{n}\right|\left|a_{n}-a_{n}^{\prime}\right|+\left|a_{n}^{\prime}\right|\left|b_{n}-b_{n}^{\prime}\right|<M\cdot\frac{\varepsilon}{2M}+M\cdot\frac{\varepsilon}{2M}=\varepsilon{% endequation %}
 

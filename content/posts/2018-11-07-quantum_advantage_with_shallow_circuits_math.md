@@ -33,7 +33,7 @@ tags:
 </ul>
 הכתיב הזה קצת מרמה - מה שאני <strong>באמת</strong> צריך לכתוב הוא {% equation %}H\left|0\right\rangle =\frac{\sqrt{2}}{2}\left|0\right\rangle +\frac{\sqrt{2}}{2}\left|1\right\rangle {% endequation %} כי בלי המקדמים הללו המצב הוא לא תקין (הוא חייב להיות וקטור מנורמה 1) אבל אני מחפף בזה כי בלי המקדמים העסק יותר קריא ואין סכנה אמיתית לבלבול.
 
-עכשיו, איך {% equation %}H{% endequation %} פועל על מצב קוונטי שמורכב מ<strong>שני</strong> קיוביטים? כאן צריך להיזהר - אין משמעות לומר ש-{% equation %}H{% endequation %} פועל על המצב בלי לומר על איזה מהקיוביטים הוא פועל. אז אני אכתוב {% equation %}H^{1}{% endequation %} כדי להגיד \textquotedblright{% equation %}H{% endequation %} שמופעל על הקיוביט הראשון" ו-{% equation %}H^{2}{% endequation %} כדי לומר \textquotedblright{% equation %}H{% endequation %} שמופעל על הקיוביט השני". תחת הסימן הזה:
+עכשיו, איך {% equation %}H{% endequation %} פועל על מצב קוונטי שמורכב מ<strong>שני</strong> קיוביטים? כאן צריך להיזהר - אין משמעות לומר ש-{% equation %}H{% endequation %} פועל על המצב בלי לומר על איזה מהקיוביטים הוא פועל. אז אני אכתוב {% equation %}H^{1}{% endequation %} כדי להגיד "{% equation %}H{% endequation %} שמופעל על הקיוביט הראשון" ו-{% equation %}H^{2}{% endequation %} כדי לומר "{% equation %}H{% endequation %} שמופעל על הקיוביט השני". תחת הסימן הזה:
 <ul>
  	<li>{% equation %}H^{1}\left|00\right\rangle =\left|00\right\rangle +\left|10\right\rangle {% endequation %}</li>
  	<li>{% equation %}H^{1}\left|10\right\rangle =\left|00\right\rangle -\left|10\right\rangle {% endequation %}</li>

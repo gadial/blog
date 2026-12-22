@@ -23,17 +23,17 @@ tags:
 
 מה שבאמת מעניין אותנו במערכת משוואות הוא ה<strong>מקדמים</strong> של המשתנים ומה שנמצא אחרי סימן ה"שווה". אלו המספרים שמשתנים ממשוואה למשוואה ומאפיינים אותה. אז מה שעושים הוא פשוט - כותבים <strong>רק</strong> את המספרים הללו:
 
-{% equation %}\begin{array}{ccc}2 &amp; 7 &amp; 21\\2 &amp; -4 &amp; 10\end{array}{% endequation %}
+{% equation %}\begin{array}{ccc}2 & 7 & 21\\2 & -4 & 10\end{array}{% endequation %}
 
 טוב. חייבים להודות שזה לא נראה משהו. אז כדי שיהיה ברור שכל המספרים הללו קשורים אחד לשני, מקיפים אותם בסוגריים:
 
-{% equation %}\left[\begin{array}{ccc}2 &amp; 7 &amp; 21\\2 &amp; -4 &amp; 10\end{array}\right]{% endequation %}
+{% equation %}\left[\begin{array}{ccc}2 & 7 & 21\\2 & -4 & 10\end{array}\right]{% endequation %}
 
 והנה קיבלנו מטריצה. לפעמים, במקרה הפרטי של מטריצה שבאה לייצג משוואה לינארית, מפרידים את העמודה הימנית ביותר מהיתר באיזה קו מקווקו כדי שיהיה ברור איפה המקדמים נגמרים ומה שאחרי השווה מתחיל, אבל ברשותכם אני אוותר על זה ופשוט נזכור את זה.
 
 פורמלית, עבור מספרים טבעיים {% equation %}n,m{% endequation %}, מטריצה מסדר {% equation %}n\times m{% endequation %} (בעלת {% equation %}n{% endequation %} שורות ו-{% equation %}m{% endequation %} עמודות) היא אוסף של איברים ("איברים", בכל הקשר שנזדקק לו, פירושו כאן "מספרים") כך שלכל איבר יש שני אינדקסים שמציינים באיזו שורה ובאיזו עמודה הוא נמצא במטריצה. למשל, במטריצה שהצגתי למעלה, האיבר בשורה 1 ועמודה 1 הוא 2, וגם האיבר בשורה 2 ועמודה 1 הוא 2; ואילו האיבר בשורה 2 ועמודה 3 הוא 10. לרוב משתמשים באותיות לטיניות גדולות כמו {% equation %}A,B,C{% endequation %} כדי לתאר מטריצות, ואז {% equation %}A_{11}{% endequation %} מסמן את האיבר בשורה 1 ובעמודה 1 במטריצה {% equation %}A{% endequation %} (ה"כניסה" ה-{% equation %}1,1{% endequation %} במטריצה), וכדומה. כלומר, אם
 
-{% equation %}A=\left[\begin{array}{ccc}2 &amp; 7 &amp; 21\\2 &amp; -4 &amp; 10\end{array}\right]{% endequation %}
+{% equation %}A=\left[\begin{array}{ccc}2 & 7 & 21\\2 & -4 & 10\end{array}\right]{% endequation %}
 
 אז {% equation %}A_{12}=-4{% endequation %} ו-{% equation %}A_{23}=10{% endequation %} וכדומה.
 
@@ -49,11 +49,11 @@ tags:
 
 אם אפשר להגיע מהמטריצה {% equation %}A{% endequation %} אל המטריצה {% equation %}B{% endequation %} על ידי מספר סופי של הפעלות של פעולות אלמנטריות, אומרים שהן "שקולות-שורה". מכיוון שהפעולות הפיכות, זה גם אומר שאפשר להגיע מ-{% equation %}B{% endequation %} אל {% equation %}A{% endequation %}. מה שהיינו רוצים הוא להגיע ממטריצה כלשהי {% equation %}A{% endequation %} אל מטריצה {% equation %}B{% endequation %} שהיא פשוטה יחסית, במובן של "הפתרון של המשוואה ש-{% equation %}B{% endequation %} מייצגת הוא מובן מאליו". בואו נראה איך זה קורה עם המטריצה שנתתי כדוגמה:
 
-{% equation %}\left[\begin{array}{ccc}2 &amp; 7 &amp; 21\\2 &amp; -4 &amp; 10\end{array}\right]\overset{r_{2}-r_{1}}{\to}\left[\begin{array}{ccc}2 &amp; 7 &amp; 21\\0 &amp; -11 &amp; -11\end{array}\right]\overset{-\frac{1}{11}r_{2}}{\to}\left[\begin{array}{ccc}2 &amp; 7 &amp; 21\\0 &amp; 1 &amp; 1\end{array}\right]\overset{r_{1}-7r_{2}}{\to}\left[\begin{array}{ccc}2 &amp; 0 &amp; 14\\0 &amp; 1 &amp; 1\end{array}\right]\overset{\frac{1}{2}r_{1}}{\to}\left[\begin{array}{ccc}1 &amp; 0 &amp; 7\\0 &amp; 1 &amp; 1\end{array}\right]{% endequation %}
+{% equation %}\left[\begin{array}{ccc}2 & 7 & 21\\2 & -4 & 10\end{array}\right]\overset{r_{2}-r_{1}}{\to}\left[\begin{array}{ccc}2 & 7 & 21\\0 & -11 & -11\end{array}\right]\overset{-\frac{1}{11}r_{2}}{\to}\left[\begin{array}{ccc}2 & 7 & 21\\0 & 1 & 1\end{array}\right]\overset{r_{1}-7r_{2}}{\to}\left[\begin{array}{ccc}2 & 0 & 14\\0 & 1 & 1\end{array}\right]\overset{\frac{1}{2}r_{1}}{\to}\left[\begin{array}{ccc}1 & 0 & 7\\0 & 1 & 1\end{array}\right]{% endequation %}
 
 כשאני כותב {% equation %}r_{2}-r_{1}{% endequation %} אני מתכוון "משנים את {% equation %}r_{2}{% endequation %} - שורה 2 - על ידי כך שמחסירים ממנה את {% equation %}r_{1}{% endequation %}". כשאני כותב "{% equation %}-\frac{1}{11}r_{2}{% endequation %}" אני מתכוון "כופלים את {% equation %}r_{2}{% endequation %} ב-{% equation %}-\frac{1}{11}{% endequation %}", וכדומה. גם זה לא ממש סימון סטנדרטי אבל אני מקווה שהוא מספיק ברור כאן.
 
-המטריצה שקיבלנו לבסוף, {% equation %}\left[\begin{array}{ccc}1 &amp; 0 &amp; 7\\0 &amp; 1 &amp; 1\end{array}\right]{% endequation %}, מייצגת את מערכת המשוואות הבאה:
+המטריצה שקיבלנו לבסוף, {% equation %}\left[\begin{array}{ccc}1 & 0 & 7\\0 & 1 & 1\end{array}\right]{% endequation %}, מייצגת את מערכת המשוואות הבאה:
 
 {% equation %}x=7{% endequation %}
 
@@ -61,11 +61,11 @@ tags:
 
 שהיא בדיוק הפתרון שהבטחתי בתחילת הפוסט, כך שמה שקרה עם שרשרת המטריצות שהצגתי למעלה הוא פשוט פתרון של המשוואה - אבל פתרון בצורה שיטתית וחסכונית למדי. במערכת של שתי משוואות בשני נעלמים זה אולי עוד נראה מסורבל למדי, אבל כשצריך לעשות את זה, נאמר, על ארבע משוואות בארבעה נעלמים או למעלה מכך היתרון של השיטה המטריציונית הוא ברור. עם זאת, שלא יהיה לכם ספק - עדיין מדובר על עבודה טכנית משעממת ביותר. מה שאנחנו באמת רוצים הוא להבין את העקרונות הכלליים של התהליך כדי שנוכל להגיד למחשב לעשות אותו.
 
-מדוע המטריצה {% equation %}\left[\begin{array}{ccc}1 &amp; 0 &amp; 7\\0 &amp; 1 &amp; 1\end{array}\right]{% endequation %} היא נקודת סיום טובה כל כך עבורנו? מכיוון שבכל שורה מופיע רק אחד המשתנים, והוא מופיע עם המקדם 1. זה אומר שאותה השורה בעצם אומרת "המשתנה כך וכך שווה ל..." ותו לא. אבל איך הצלחנו להגיע אליה? הפתרון טמון דווקא בעמודות. שימו לב שכבר הפעולה הראשונה שביצעתי בשרשרת המטריצות למעלה יועדה לגרום לכך שבעמודה הראשונה במטריצה, בשורה השניה, יהיה 0. מה שזה אומר בפועל הוא שמחקתי את המשתנה {% equation %}x{% endequation %} מהמשוואה השניה והשארתי אותו רק בראשונה. אחר כך, כשחיברתי את השורה השניה לראשונה, זה כבר לא יכל להשפיע על המשתנה {% equation %}x{% endequation %}, כלומר על העמודה הראשונה, כי בשורה השניה היה שם 0.
+מדוע המטריצה {% equation %}\left[\begin{array}{ccc}1 & 0 & 7\\0 & 1 & 1\end{array}\right]{% endequation %} היא נקודת סיום טובה כל כך עבורנו? מכיוון שבכל שורה מופיע רק אחד המשתנים, והוא מופיע עם המקדם 1. זה אומר שאותה השורה בעצם אומרת "המשתנה כך וכך שווה ל..." ותו לא. אבל איך הצלחנו להגיע אליה? הפתרון טמון דווקא בעמודות. שימו לב שכבר הפעולה הראשונה שביצעתי בשרשרת המטריצות למעלה יועדה לגרום לכך שבעמודה הראשונה במטריצה, בשורה השניה, יהיה 0. מה שזה אומר בפועל הוא שמחקתי את המשתנה {% equation %}x{% endequation %} מהמשוואה השניה והשארתי אותו רק בראשונה. אחר כך, כשחיברתי את השורה השניה לראשונה, זה כבר לא יכל להשפיע על המשתנה {% equation %}x{% endequation %}, כלומר על העמודה הראשונה, כי בשורה השניה היה שם 0.
 
 זה מתווה את השיטה הכללית שלנו: אנחנו רוצים לקחת את העמודה הראשונה במטריצה, ולגרום לכך שבשורה הראשונה יהיה שם 1, ובשאר השורות יהיה 0. אחר כך אנחנו רוצים לקחת את העמודה השניה במטריצה ולגרום לכך שבשורה <strong>השניה</strong> יהיה שם 1, ובשאר השורות 0. כך זה במערכת של שתי משוואות בשני נעלמים אבל גם במערכות גדולות יותר.
 
-אלא מה, לא תמיד אפשר לעשות את זה בכלל. למשל, מה עם המטריצה {% equation %}\left[\begin{array}{ccc}1 &amp; 0 &amp; 7\\0 &amp; 0 &amp; 0\end{array}\right]{% endequation %}? לא משנה מה נעשה, העמודה השניה תמיד תכיל 0. ומה עם המטריצה {% equation %}\left[\begin{array}{ccc}1 &amp; 1 &amp; 1\\1 &amp; 1 &amp; 1\end{array}\right]{% endequation %}? אנחנו לא יכולים לאפס את הכניסה בשורה 2 ועמודה 1 מבלי לאפס גם את הכניסה בשורה 2 ועמודה 2. לכן צריך להיות קצת יותר זהירים ביחס ליעד שלנו. זה המקום שבו צצה ההגדרה של <strong>מטריצה מצומצמת.</strong> זו הגדרה מדויקת של "מה שאנחנו יכולים לצפות לו תמיד מהתהליך שתיארנו", אבל לא קריטי להבין אותה במלואה בינתיים. בכל זאת אביא אותה פה, כמובן. מטריצה היא מצומצמת אם היא מקיימת ש:
+אלא מה, לא תמיד אפשר לעשות את זה בכלל. למשל, מה עם המטריצה {% equation %}\left[\begin{array}{ccc}1 & 0 & 7\\0 & 0 & 0\end{array}\right]{% endequation %}? לא משנה מה נעשה, העמודה השניה תמיד תכיל 0. ומה עם המטריצה {% equation %}\left[\begin{array}{ccc}1 & 1 & 1\\1 & 1 & 1\end{array}\right]{% endequation %}? אנחנו לא יכולים לאפס את הכניסה בשורה 2 ועמודה 1 מבלי לאפס גם את הכניסה בשורה 2 ועמודה 2. לכן צריך להיות קצת יותר זהירים ביחס ליעד שלנו. זה המקום שבו צצה ההגדרה של <strong>מטריצה מצומצמת.</strong> זו הגדרה מדויקת של "מה שאנחנו יכולים לצפות לו תמיד מהתהליך שתיארנו", אבל לא קריטי להבין אותה במלואה בינתיים. בכל זאת אביא אותה פה, כמובן. מטריצה היא מצומצמת אם היא מקיימת ש:
 <ol>
 	<li> בכל שורה שלה, הכניסה הראשונה שאיננה 0 היא 1.</li>
 	<li> בכל עמודה שלה, אם יש כניסה שהיא הכניסה הראשונה שאינה 0 בשורה כלשהי, אז שאר הכניסות בעמודה הן 0.</li>
@@ -74,21 +74,21 @@ tags:
 </ol>
 אולי הכי ברור להבין את ההגדרה הזו על ידי דוגמאות שלא מתאימות לה:
 
-המטריצה {% equation %}\left[\begin{array}{cc}1 &amp; 0\\0 &amp; 2\end{array}\right]{% endequation %} לא עונה לדרישה 1, כי הכניסה הראשונה שאיננה 0 בשורה 2 היא 2.
+המטריצה {% equation %}\left[\begin{array}{cc}1 & 0\\0 & 2\end{array}\right]{% endequation %} לא עונה לדרישה 1, כי הכניסה הראשונה שאיננה 0 בשורה 2 היא 2.
 
-המטריצה {% equation %}\left[\begin{array}{cc}1 &amp; 0\\1 &amp; 1\end{array}\right]{% endequation %} לא עונה לדרישה 2 כי העמודה הראשונה מפירה את התנאי: יש <strong>שתי</strong> כניסות שהן הכניסות הראשונות שאינן 0. גם {% equation %}\left[\begin{array}{cc}1 &amp; 1\\0 &amp; 1\end{array}\right]{% endequation %} מפירה את התנאי בצורה דומה - כאן הכניסה {% equation %}A_{12}{% endequation %} אמנם איננה הכניסה הראשונה שאיננה 0 בשורה הראשונה, אבל {% equation %}A_{22}{% endequation %} היא כן הכניסה הראשונה שאיננה 0 בשורה 2, ולכן שאר העמודה צריכה להכיל אפסים.
+המטריצה {% equation %}\left[\begin{array}{cc}1 & 0\\1 & 1\end{array}\right]{% endequation %} לא עונה לדרישה 2 כי העמודה הראשונה מפירה את התנאי: יש <strong>שתי</strong> כניסות שהן הכניסות הראשונות שאינן 0. גם {% equation %}\left[\begin{array}{cc}1 & 1\\0 & 1\end{array}\right]{% endequation %} מפירה את התנאי בצורה דומה - כאן הכניסה {% equation %}A_{12}{% endequation %} אמנם איננה הכניסה הראשונה שאיננה 0 בשורה הראשונה, אבל {% equation %}A_{22}{% endequation %} היא כן הכניסה הראשונה שאיננה 0 בשורה 2, ולכן שאר העמודה צריכה להכיל אפסים.
 
-דוגמה נגדית ל-3 זה קל מאוד: {% equation %}\left[\begin{array}{cc}0 &amp; 0\\1 &amp; 0\end{array}\right]{% endequation %}.
+דוגמה נגדית ל-3 זה קל מאוד: {% equation %}\left[\begin{array}{cc}0 & 0\\1 & 0\end{array}\right]{% endequation %}.
 
-ההגדרה של 4 מסובכת אבל דוגמה נגדית היא פשוטה גם כאן: {% equation %}\left[\begin{array}{cc}0 &amp; 1\\1 &amp; 0\end{array}\right]{% endequation %} היא דוגמה נגדית, כי השורה של ה-01 באה לפני השורה של ה-10 אבל הכניסה הראשונה שאיננה 0 בשורה 01 היא בעמודה 2, ואילו הכניסה הראשונה שאיננה 0 בשורה 10 היא בעמודה 1.
+ההגדרה של 4 מסובכת אבל דוגמה נגדית היא פשוטה גם כאן: {% equation %}\left[\begin{array}{cc}0 & 1\\1 & 0\end{array}\right]{% endequation %} היא דוגמה נגדית, כי השורה של ה-01 באה לפני השורה של ה-10 אבל הכניסה הראשונה שאיננה 0 בשורה 01 היא בעמודה 2, ואילו הכניסה הראשונה שאיננה 0 בשורה 10 היא בעמודה 1.
 
 בוודאי תשאלו, בשביל מה כל התנאים הללו טובים? התשובה פשוטה: לכל מטריצה {% equation %}A{% endequation %} <strong>כלשהי</strong>, קיימת מטריצה מצומצמת אחת ויחידה שאליה ניתן להגיע מ-{% equation %}A{% endequation %} על ידי פעולות אלמנטריות. זה אולי משפט הקיום והיחידות הראשון שבו נתקלים סטודנטים למתמטיקה. זה אומר ש<strong>כל</strong> מערכת משוואות לינארית ניתן להחליף במערכת שקולה לה (שקולה לה במובן זה שיש להן אותן פתרונות) שמתוארת על ידי מטריצה מצומצמת. לתהליך הזה, שבו עוברים ממטריצה כלשהי למטריצה המצומצמת המתאימה לה, קוראים <strong>דירוג מטריצות</strong>.
 
-כעת אפשר להבין למה כל ארבע התכונות שתיארתי למעלה הן הכרחיות בשביל שהמטריצה המצומצמת תהיה יחידה: כל הדוגמאות הנגדיות שנתתי עונות על כל שלוש הדרישות פרט לדרישה שהן באות לנגוד, כך שאם נשמיט ולו אחת מהדרישות, כבר יהיו שתי מטריצות מצומצמת אפשריות. במקרה הראשון {% equation %}\left[\begin{array}{cc}1 &amp; 0\\0 &amp; 2\end{array}\right]{% endequation %} ניתנת לצמצום אל {% equation %}\left[\begin{array}{cc}1 &amp; 0\\0 &amp; 1\end{array}\right]{% endequation %}; במקרה השני {% equation %}\left[\begin{array}{cc}1 &amp; 0\\1 &amp; 1\end{array}\right]{% endequation %} ניתנת לצמצום אל {% equation %}\left[\begin{array}{cc}1 &amp; 0\\0 &amp; 1\end{array}\right]{% endequation %}; במקרה השלישי {% equation %}\left[\begin{array}{cc}0 &amp; 0\\1 &amp; 0\end{array}\right]{% endequation %} ניתנת לצמצום אל {% equation %}\left[\begin{array}{cc}1 &amp; 0\\0 &amp; 0\end{array}\right]{% endequation %} ובמקרה הרביעי {% equation %}\left[\begin{array}{cc}0 &amp; 1\\1 &amp; 0\end{array}\right]{% endequation %} ניתנת לצמצום אל {% equation %}\left[\begin{array}{cc}1 &amp; 0\\0 &amp; 1\end{array}\right]{% endequation %}.
+כעת אפשר להבין למה כל ארבע התכונות שתיארתי למעלה הן הכרחיות בשביל שהמטריצה המצומצמת תהיה יחידה: כל הדוגמאות הנגדיות שנתתי עונות על כל שלוש הדרישות פרט לדרישה שהן באות לנגוד, כך שאם נשמיט ולו אחת מהדרישות, כבר יהיו שתי מטריצות מצומצמת אפשריות. במקרה הראשון {% equation %}\left[\begin{array}{cc}1 & 0\\0 & 2\end{array}\right]{% endequation %} ניתנת לצמצום אל {% equation %}\left[\begin{array}{cc}1 & 0\\0 & 1\end{array}\right]{% endequation %}; במקרה השני {% equation %}\left[\begin{array}{cc}1 & 0\\1 & 1\end{array}\right]{% endequation %} ניתנת לצמצום אל {% equation %}\left[\begin{array}{cc}1 & 0\\0 & 1\end{array}\right]{% endequation %}; במקרה השלישי {% equation %}\left[\begin{array}{cc}0 & 0\\1 & 0\end{array}\right]{% endequation %} ניתנת לצמצום אל {% equation %}\left[\begin{array}{cc}1 & 0\\0 & 0\end{array}\right]{% endequation %} ובמקרה הרביעי {% equation %}\left[\begin{array}{cc}0 & 1\\1 & 0\end{array}\right]{% endequation %} ניתנת לצמצום אל {% equation %}\left[\begin{array}{cc}1 & 0\\0 & 1\end{array}\right]{% endequation %}.
 
 כעת, איך מדרגים מטריצה באופן כללי? ובכן, קודם כל מוצאים בעמודה הראשונה את השורה הראשונה שבה לא מופיע 0 (אם בכולן מופיע 0 עוברים מייד לעמודה הבאה). מחליפים את סדר השורות (פעולה אלמנטרית 1) כך שהשורה הזו תופיע הראשונה במטריצה. כופלים את השורה הזו בקבוע מתאים (פעולה אלמנטרית 2) כך שבעמודה הראשונה יופיע בה כעת 1. לבסוף, מחסירים את השורה הזו מכל האחרות כשהיא מוכפלת בכל פעם בקבוע מתאים כדי לאפס את כל שאר הכניסות בעמודה הזו. בואו נראה את התהליך על מטריצה מסדר {% equation %}3\times3{% endequation %}:
 
-{% equation %}\left[\begin{array}{ccc}0 &amp; 2 &amp; 1\\2 &amp; 1 &amp; 1\\1 &amp; 3 &amp; 1\end{array}\right]\overset{r_{1}\leftrightarrow r_{2}}{\to}\left[\begin{array}{ccc}2 &amp; 1 &amp; 1\\0 &amp; 2 &amp; 1\\1 &amp; 3 &amp; 1\end{array}\right]\overset{\frac{1}{2}r_{1}}{\to}\left[\begin{array}{ccc}1 &amp; \frac{1}{2} &amp; \frac{1}{2}\\0 &amp; 2 &amp; 1\\1 &amp; 3 &amp; 1\end{array}\right]\overset{r_{3}-r_{1}}{\to}\left[\begin{array}{ccc}1 &amp; \frac{1}{2} &amp; \frac{1}{2}\\0 &amp; 2 &amp; 1\\0 &amp; \frac{5}{2} &amp; \frac{1}{2}\end{array}\right]{% endequation %}
+{% equation %}\left[\begin{array}{ccc}0 & 2 & 1\\2 & 1 & 1\\1 & 3 & 1\end{array}\right]\overset{r_{1}\leftrightarrow r_{2}}{\to}\left[\begin{array}{ccc}2 & 1 & 1\\0 & 2 & 1\\1 & 3 & 1\end{array}\right]\overset{\frac{1}{2}r_{1}}{\to}\left[\begin{array}{ccc}1 & \frac{1}{2} & \frac{1}{2}\\0 & 2 & 1\\1 & 3 & 1\end{array}\right]\overset{r_{3}-r_{1}}{\to}\left[\begin{array}{ccc}1 & \frac{1}{2} & \frac{1}{2}\\0 & 2 & 1\\0 & \frac{5}{2} & \frac{1}{2}\end{array}\right]{% endequation %}
 
 בסופו של דבר קיבלתי בעמודה 1 מופע בודד של 1 וכל היתר 0. כעת נטפל בצורה דומה בעמודה 2, פרט לכך ששורה 1 היא כבר "מחוץ למשחק" במובן זה שלא מזיזים אותה יותר (אבל כן צריך לאפס בתוכה את עמודה 2 אם מגיעים לשלב הזה).
 

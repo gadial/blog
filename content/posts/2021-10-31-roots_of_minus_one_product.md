@@ -12,9 +12,9 @@ social_media_share: true
 
 המטרה שלי בפוסט הזה היא להסביר את הסתירה השערורייתית הזו במתמטיקה שאפשר לראות פה ושם:
 
-$$\begin{eqnarray} 
+$$\begin{aligned}
 -1 & =i\cdot i\\  & =\sqrt{-1}\cdot\sqrt{-1}\\  & =\sqrt{\left(-1\right)\cdot\left(-1\right)}\\  & =\sqrt{1}\\  & =1 
-\end{eqnarray}$$
+\end{aligned}$$
 
 זו סתירה, כי אנחנו מתחילים עם {% equation %}-1{% endequation %} ובעזרת סדרה של שוויונות מגיעים אל 1, כלומר לכאורה {% equation %}1=-1{% endequation %} ואנחנו יודעים שזה לא המצב. אז מה הולך פה? איפה הרמאות?
 
